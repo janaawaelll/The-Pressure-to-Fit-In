@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Think Before You Follow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#12141c;
+    --bg-panel:#181b26;
+    --bg-panel-2:#1e2230;
+    --text:#f2efea;
+    --text-dim:#9aa0b4;
+    --text-faint:#666c80;
+    --follow:#ff4d6d;
+    --follow-soft:rgba(255,77,109,0.12);
+    --think:#3ed6b8;
+    --think-soft:rgba(62,214,184,0.12);
+    --line:rgba(242,239,234,0.1);
+    --line-strong:rgba(242,239,234,0.2);
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 28px;}
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif;font-weight:600;letter-spacing:-0.01em;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--text-faint);
+  }
+  a{color:inherit;}
+
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(18,20,28,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  header .bar{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 28px;
+    max-width:920px;margin:0 auto;
+  }
+  .wordmark{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;font-size:17px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .wordmark .think-part{color:var(--think);}
+  .wordmark .divider{color:var(--text-faint);font-weight:400;}
+  .wordmark .follow-part{color:var(--follow);}
+  nav{display:flex;gap:24px;font-size:14px;color:var(--text-dim);}
+  nav a{text-decoration:none;transition:color .2s;}
+  nav a:hover{color:var(--text);}
+
+  .hero{
+    position:relative;
+    padding:110px 28px 90px;
+    text-align:center;
+    overflow:hidden;
+  }
+  .hero-paths{
+    position:absolute;inset:0;
+    width:100%;height:100%;
+    opacity:0.9;
+    pointer-events:none;
+  }
+  .hero-inner{position:relative;z-index:2;}
+  .hero-inner > *{opacity:0;transform:translateY(14px);animation:heroIn .7s ease forwards;}
+  .hero-inner .eyebrow{animation-delay:.05s;}
+  .hero-inner h1{animation-delay:.15s;}
+  .hero-inner .sub{animation-delay:.3s;}
+  .hero-inner .hero-cta{animation-delay:.42s;}
+  @keyframes heroIn{to{opacity:1;transform:translateY(0);}}
+  .hero .eyebrow{margin-bottom:18px;}
+  .hero h1{
+    font-size:clamp(34px,6vw,58px);
+    line-height:1.06;
+    max-width:760px;
+    margin:0 auto 22px;
+  }
+  .hero h1 .accent-follow{color:var(--follow);}
+  .hero h1 .accent-think{color:var(--think);}
+  .hero p.sub{
+    color:var(--text-dim);
+    font-size:17px;
+    max-width:480px;
+    margin:0 auto 36px;
+  }
+  .hero-cta{
+    display:inline-flex;gap:14px;
+  }
+  .btn{
+    font-family:'Inter',sans-serif;
+    font-weight:600;font-size:14px;
+    padding:13px 24px;
+    border-radius:999px;
+    border:1px solid var(--line-strong);
+    background:transparent;
+    color:var(--text);
+    cursor:pointer;
+    text-decoration:none;
+    display:inline-flex;align-items:center;gap:8px;
+    transition:border-color .2s,background .2s,transform .15s;
+  }
+  .btn:hover{border-color:var(--text-dim);transform:translateY(-1px);}
+  .btn.primary{
+    background:var(--text);
+    color:var(--bg);
+    border-color:var(--text);
+  }
+  .btn.primary:hover{background:#e4e0d6;}
+
+  section{padding:80px 28px;}
+  .section-head{margin-bottom:44px;max-width:560px;}
+  .section-head .eyebrow{margin-bottom:10px;}
+  .section-head h2{font-size:clamp(24px,4vw,32px);margin-bottom:12px;}
+  .section-head p{color:var(--text-dim);font-size:15.5px;}
+
+  #campaign{border-top:1px solid var(--line);}
+  .campaign-copy{max-width:640px;color:var(--text-dim);font-size:16px;}
+  .campaign-copy strong{color:var(--text);font-weight:600;}
+
+  #game{background:var(--bg-panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .tally{
+    display:flex;align-items:center;gap:0;
+    max-width:520px;
+    margin:0 0 40px;
+    border-radius:999px;
+    overflow:hidden;
+    border:1px solid var(--line-strong);
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+  }
+  .tally-seg{padding:10px 16px;display:flex;align-items:center;gap:8px;flex-shrink:0;}
+  .tally-seg .dot{width:7px;height:7px;border-radius:50%;}
+  .tally-seg.follow-seg .dot{background:var(--follow);}
+  .tally-seg.think-seg .dot{background:var(--think);}
+  .tally-bar{flex:1;height:4px;background:var(--line-strong);position:relative;margin:0 4px;border-radius:2px;overflow:hidden;}
+  .tally-bar-fill{position:absolute;top:0;left:0;height:100%;width:50%;background:linear-gradient(90deg,var(--follow),var(--think));transition:width .5s ease;}
+  .tally-note{color:var(--text-faint);font-size:12px;margin:-24px 0 40px;font-family:'JetBrains Mono',monospace;}
+
+  [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease;}
+  [data-reveal].in-view{opacity:1;transform:translateY(0);}
+
+  .scenario-card{
+    background:var(--bg-panel-2);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:32px;
+    margin-bottom:20px;
+  }
+  .scenario-num{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;color:var(--text-faint);margin-bottom:14px;
+  }
+  .scenario-text{font-size:19px;line-height:1.45;margin-bottom:26px;max-width:560px;}
+  .choice-row{display:flex;gap:12px;flex-wrap:wrap;}
+  .choice-btn{
+    flex:1;min-width:150px;
+    padding:16px 20px;
+    border-radius:10px;
+    border:1px solid var(--line-strong);
+    background:transparent;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;font-size:15px;
+    color:var(--text);
+    cursor:pointer;
+    transition:all .2s;
+    text-align:left;
+  }
+  .choice-btn.follow{border-color:rgba(255,77,109,0.35);}
+  .choice-btn.follow:hover{background:var(--follow-soft);border-color:var(--follow);}
+  .choice-btn.think{border-color:rgba(62,214,184,0.35);}
+  .choice-btn.think:hover{background:var(--think-soft);border-color:var(--think);}
+  .choice-btn:disabled{cursor:default;opacity:0.55;}
+  .choice-btn small{display:block;font-family:'JetBrains Mono',monospace;font-weight:400;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-faint);margin-bottom:4px;}
+
+  .feedback{
+    margin-top:20px;
+    padding:16px 18px;
+    border-radius:10px;
+    font-size:14.5px;
+    display:none;
+    border-left:2px solid var(--line-strong);
+  }
+  .feedback.show{display:block;}
+  .feedback.follow-fb{border-left-color:var(--follow);background:var(--follow-soft);color:#ffd6df;}
+  .feedback.think-fb{border-left-color:var(--think);background:var(--think-soft);color:#c7f5ec;}
+
+  #reflect{border-top:1px solid var(--line);}
+  .q-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .q-card{
+    background:var(--bg-panel-2);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:26px 22px;
+    display:flex;flex-direction:column;
+    min-height:280px;
+  }
+  .q-card .q-num{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;letter-spacing:0.1em;color:var(--text-faint);margin-bottom:16px;
+  }
+  .q-card .q-text{font-size:17px;line-height:1.4;font-weight:500;margin-bottom:20px;min-height:70px;}
+  .pause-zone{margin-top:auto;display:flex;flex-direction:column;align-items:flex-start;gap:14px;}
+  .pause-btn{
+    display:flex;align-items:center;gap:10px;
+    background:transparent;border:1px solid var(--line-strong);
+    border-radius:999px;padding:9px 18px 9px 10px;
+    color:var(--text);font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.04em;
+    cursor:pointer;transition:border-color .2s;
+  }
+  .pause-btn:hover{border-color:var(--think);}
+  .pause-ring{width:22px;height:22px;flex-shrink:0;transform:rotate(-90deg);}
+  .pause-ring circle{fill:none;stroke-width:2;}
+  .pause-ring .track{stroke:var(--line-strong);}
+  .pause-ring .fill{stroke:var(--think);stroke-dasharray:60.3;stroke-dashoffset:60.3;}
+  .pause-ring .fill.running{transition:stroke-dashoffset 3s linear;stroke-dashoffset:0;}
+  .q-card.done .pause-btn{display:none;}
+  .answer-zone{display:none;width:100%;}
+  .q-card.done .answer-zone{display:block;}
+  .answer-zone textarea{
+    width:100%;min-height:64px;resize:none;
+    background:transparent;border:none;border-top:1px solid var(--line);
+    color:var(--text);font-family:'Inter',sans-serif;font-size:14px;
+    padding:12px 0 0;outline:none;
+  }
+  .answer-zone textarea::placeholder{color:var(--text-faint);}
+  .answer-status{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--text-faint);margin-top:6px;display:flex;align-items:center;gap:6px;}
+  .answer-status .tick{color:var(--think);opacity:0;transition:opacity .3s;}
+  .answer-status.saved .tick{opacity:1;}
+  @media (max-width:700px){.q-grid{grid-template-columns:1fr;}}
+
+  #podcast{background:var(--bg-panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .podcast-card{
+    display:flex;align-items:center;gap:20px;
+    background:var(--bg-panel-2);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px 26px;
+    max-width:560px;
+  }
+  .podcast-icon{
+    width:46px;height:46px;border-radius:50%;
+    background:var(--think-soft);
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .podcast-icon svg{width:18px;height:18px;}
+  .podcast-card .ptitle{font-weight:600;font-size:15px;margin-bottom:2px;}
+  .podcast-card .psub{color:var(--text-faint);font-size:13px;}
+
+  footer{
+    padding:90px 28px 60px;
+    text-align:center;
+  }
+  footer .cta-line{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:clamp(24px,4vw,36px);
+    max-width:640px;margin:0 auto 30px;
+    line-height:1.3;
+  }
+  footer .cta-line .accent-follow{color:var(--follow);}
+  footer .cta-line .accent-think{color:var(--think);}
+  footer .foot-meta{
+    margin-top:70px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;color:var(--text-faint);
+    display:flex;justify-content:center;gap:24px;flex-wrap:wrap;
+  }
+
+  @media (max-width:600px){
+    section{padding:60px 20px;}
+    .hero{padding:80px 20px 60px;}
+    nav{display:none;}
+    .choice-row{flex-direction:column;}
+    .podcast-card{flex-direction:column;text-align:center;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <div class="wordmark"><span class="think-part">THINK</span><span class="divider">/</span><span class="follow-part">FOLLOW</span></div>
+    <nav>
+      <a href="#game" data-scroll-to="game">Play</a>
+      <a href="#reflect" data-scroll-to="reflect">Reflect</a>
+      <a href="#podcast" data-scroll-to="podcast">Podcast</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <svg class="hero-paths" viewBox="0 0 920 420" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <path d="M 460 0 L 460 160 Q 460 190 420 210 L 40 400" stroke="var(--follow)" stroke-width="1.5" fill="none" opacity="0.35"/>
+    <path d="M 460 0 L 460 160 Q 460 190 500 210 L 880 400" stroke="var(--think)" stroke-width="1.5" fill="none" opacity="0.35"/>
+    <circle id="heroDot" cx="460" cy="0" r="4" fill="var(--text)"/>
+  </svg>
+  <div class="hero-inner">
+    <div class="eyebrow">A campaign about the moment before you decide</div>
+    <h1>Every trend gives you<br>two paths: <span class="accent-follow">follow</span> it, or<br><span class="accent-think">think</span> about it first.</h1>
+    <p class="sub">Energy drinks, vapes, viral challenges &mdash; the pressure to join in moves fast. This is a space to slow down for a second before you do.</p>
+    <div class="hero-cta">
+      <a href="#game" class="btn primary" data-scroll-to="game">Play Follow or Think</a>
+      <a href="#reflect" class="btn" data-scroll-to="reflect">Reflection questions</a>
+    </div>
+  </div>
+</section>
+
+<section id="campaign">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <div class="eyebrow">About the campaign</div>
+      <h2>Trends don't ask you to think. We do.</h2>
+    </div>
+    <p class="campaign-copy" data-reveal>Most people don't decide to try something risky &mdash; they <strong>drift</strong> into it, because everyone around them already did. A friend circle, a viral video, a crowded classroom before exams: the environment decides before the person does. This campaign focuses on where that starts &mdash; smoking, vaping, and energy drinks becoming normal simply because they're trending &mdash; and gives you one tool to interrupt it: a pause, long enough to actually choose.</p>
+  </div>
+</section>
+
+<section id="game">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <div class="eyebrow">Try it</div>
+      <h2>Follow or Think?</h2>
+      <p>Five real situations. No right answer is hidden &mdash; just notice which one you reach for first.</p>
+    </div>
+
+    <div class="tally" data-reveal>
+      <div class="tally-seg follow-seg"><span class="dot"></span><span id="followCount">0</span> chose Follow</div>
+      <div class="tally-bar"><div class="tally-bar-fill" id="tallyFill"></div></div>
+      <div class="tally-seg think-seg"><span id="thinkCount">0</span> chose Think<span class="dot"></span></div>
+    </div>
+    <div class="tally-note">Live totals from everyone who's played this &mdash; no names, just choices.</div>
+
+    <div id="scenarios"></div>
+  </div>
+</section>
+
+<section id="reflect">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <div class="eyebrow">Before you follow</div>
+      <h2>Not a quiz. A pause.</h2>
+      <p>Hit pause. Let it run. Then answer &mdash; just for yourself, nobody else sees it.</p>
+    </div>
+    <div class="q-grid" id="reflectGrid"></div>
+  </div>
+</section>
+
+<section id="podcast">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <div class="eyebrow">Listen</div>
+      <h2>The podcast</h2>
+      <p>Short conversations on trends, peer pressure, and the moments people chose to think first.</p>
+    </div>
+    <div class="podcast-card" data-reveal>
+      <div class="podcast-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--think)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+      </div>
+      <div>
+        <div class="ptitle">Episodes coming soon</div>
+        <div class="psub">Recorded by the team behind this campaign</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cta-line">Don't <span class="accent-follow">follow</span> just because everyone else does.<br><span class="accent-think">Think.</span> Choose.</div>
+    <div class="foot-meta">
+      <span>THINK / FOLLOW</span>
+      <span>A student awareness campaign</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const scenarios = [
+  {
+    text: "Everyone at school is drinking energy drinks before finals to stay awake.",
+    follow: "You get a short buzz \u2014 then a crash right when you need focus most.",
+    think: "You ask why you're tired in the first place. Sleep might be the real fix."
+  },
+  {
+    text: "A video shows students vaping between classes because it looks cool.",
+    follow: "You start something addictive to fit in for five minutes of image.",
+    think: "You notice it's the image you want \u2014 not the vape itself."
+  },
+  {
+    text: "Your friend group starts a risky challenge, and it's all over their stories.",
+    follow: "You join before checking what's actually involved.",
+    think: "You ask what happens if it goes wrong \u2014 and who's actually responsible."
+  },
+  {
+    text: "An influencer promotes a drink that promises instant energy and focus.",
+    follow: "You buy it because someone with a following said so.",
+    think: "You check what's actually in it \u2014 and why it needs an ad to prove it works."
+  },
+  {
+    text: "At a party, a friend offers you something new because 'everyone's trying it.'",
+    follow: "You say yes so you don't seem like the odd one out.",
+    think: "You realize 'everyone' is really just three people in one room."
+  }
+];
+
+const container = document.getElementById('scenarios');
+scenarios.forEach((s, i) => {
+  const card = document.createElement('div');
+  card.className = 'scenario-card';
+  card.setAttribute('data-reveal', '');
+  card.innerHTML = `
+    <div class="scenario-num">SITUATION ${String(i+1).padStart(2,'0')} / ${scenarios.length}</div>
+    <div class="scenario-text">${s.text}</div>
+    <div class="choice-row">
+      <button class="choice-btn follow" data-choice="follow"><small>Option A</small>Follow</button>
+      <button class="choice-btn think" data-choice="think"><small>Option B</small>Think</button>
+    </div>
+    <div class="feedback follow-fb" data-fb="follow">${s.follow}</div>
+    <div class="feedback think-fb" data-fb="think">${s.think}</div>
+  `;
+  container.appendChild(card);
+
+  const btns = card.querySelectorAll('.choice-btn');
+  btns.forEach(btn => {
+    btn.addEventListener('click', async () => {
+      if (btn.disabled) return;
+      btns.forEach(b => b.disabled = true);
+      const choice = btn.dataset.choice;
+      card.querySelector(`[data-fb="${choice}"]`).classList.add('show');
+      await recordChoice(choice);
+    });
+  });
+});
+
+async function recordChoice(choice) {
+  try {
+    let current = { follow: 0, think: 0 };
+    try {
+      const res = await window.storage.get('tally', true);
+      if (res && res.value) current = JSON.parse(res.value);
+    } catch (e) {}
+    current[choice] = (current[choice] || 0) + 1;
+    await window.storage.set('tally', JSON.stringify(current), true);
+    renderTally(current);
+  } catch (e) {
+    console.error('Storage error:', e);
+  }
+}
+
+async function renderTally(data) {
+  const f = data.follow || 0;
+  const t = data.think || 0;
+  document.getElementById('followCount').textContent = f;
+  document.getElementById('thinkCount').textContent = t;
+  const total = f + t;
+  const pct = total > 0 ? Math.round((f / total) * 100) : 50;
+  document.getElementById('tallyFill').style.width = pct + '%';
+}
+
+(async () => {
+  try {
+    const res = await window.storage.get('tally', true);
+    if (res && res.value) renderTally(JSON.parse(res.value));
+  } catch (e) {}
+})();
+
+const reflectQuestions = [
+  { text: "Why am I following this?", placeholder: "The real reason, in a few words\u2026" },
+  { text: "What could be the consequences?", placeholder: "Best case, worst case\u2026" },
+  { text: "Would I still do it if nobody else was?", placeholder: "Honestly?" }
+];
+
+const reflectGrid = document.getElementById('reflectGrid');
+reflectQuestions.forEach((q, i) => {
+  const key = 'reflect-q' + (i + 1);
+  const card = document.createElement('div');
+  card.className = 'q-card';
+  card.setAttribute('data-reveal', '');
+  card.innerHTML = `
+    <div class="q-num">${String(i+1).padStart(2,'0')} / 03</div>
+    <div class="q-text">${q.text}</div>
+    <div class="pause-zone">
+      <button class="pause-btn" type="button">
+        <svg class="pause-ring" viewBox="0 0 24 24"><circle class="track" cx="12" cy="12" r="9.6"/><circle class="fill" cx="12" cy="12" r="9.6"/></svg>
+        Hold a 3 second pause
+      </button>
+      <div class="answer-zone">
+        <textarea placeholder="${q.placeholder}" data-key="${key}"></textarea>
+        <div class="answer-status"><span class="tick">\u2713</span><span class="msg">private &mdash; only you see this</span></div>
+      </div>
+    </div>
+  `;
+  reflectGrid.appendChild(card);
+
+  const btn = card.querySelector('.pause-btn');
+  const ring = card.querySelector('.fill');
+  const textarea = card.querySelector('textarea');
+  const status = card.querySelector('.answer-status');
+
+  btn.addEventListener('click', () => {
+    btn.disabled = true;
+    ring.classList.add('running');
+    setTimeout(() => {
+      card.classList.add('done');
+      textarea.focus();
+    }, 3000);
+  });
+
+  (async () => {
+    try {
+      const res = await window.storage.get(key, false);
+      if (res && res.value) {
+        textarea.value = res.value;
+        card.classList.add('done');
+        status.classList.add('saved');
+      }
+    } catch (e) {}
+  })();
+
+  let saveTimer;
+  textarea.addEventListener('input', () => {
+    status.classList.remove('saved');
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(async () => {
+      try {
+        if (textarea.value.trim()) {
+          await window.storage.set(key, textarea.value, false);
+          status.classList.add('saved');
+        }
+      } catch (e) {}
+    }, 700);
+  });
+});
+
+const revealEls = document.querySelectorAll('[data-reveal]');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in-view');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+revealEls.forEach(el => revealObserver.observe(el));
+
+document.querySelectorAll('[data-scroll-to]').forEach(link => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    const target = document.getElementById(link.dataset.scrollTo);
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+const heroDot = document.getElementById('heroDot');
+if (heroDot) {
+  let t = 0;
+  let goingFollow = true;
+  function animateDot() {
+    t += 0.006;
+    if (t > 1) { t = 0; goingFollow = !goingFollow; }
+    const y = t * 400;
+    const x = 460 + (goingFollow ? -1 : 1) * Math.pow(t, 1.6) * 380;
+    heroDot.setAttribute('cx', x);
+    heroDot.setAttribute('cy', y);
+    requestAnimationFrame(animateDot);
+  }
+  animateDot();
+}
+</script>
+
+</body>
+</html>
